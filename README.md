@@ -22,7 +22,7 @@ Get-FileHash .\wirelab.exe
 
 ## How to use it
 
-The [WireLab guide](https://sketchylab.com/field-notes/wirelab/) covers setup, reading the graphs, alerts, and building a report for your provider.
+The [WireLab guide](https://sketchylab.com/docs/wirelab/) covers setup, reading the graphs, alerts, and building a report for your provider.
 
 ## Found a bug, or want a feature?
 
