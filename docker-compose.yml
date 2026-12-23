@@ -1,0 +1,32 @@
+# WireLab: watches your internet connection and shows where trouble starts.
+# For a Raspberry Pi (64-bit system) or any other 64-bit Linux computer with Docker.
+#
+#   Start:     docker compose up -d
+#   Open:      http://<this computer's address>:8088
+#   Update:    docker compose pull && docker compose up -d
+#   Log:       docker compose logs -f
+#
+# Guide: https://sketchylab.com/docs/wirelab/
+
+services:
+  wirelab:
+    image: ghcr.io/kredence/wirelab:0.33
+    container_name: wirelab
+    restart: unless-stopped
+
+    # Uses this computer's own network. Without this, every route would start
+    # with an extra step inside Docker.
+    network_mode: host
+
+    environment:
+      TZ: Etc/UTC                    # your time zone, such as America/Denver or Europe/London
+
+      # WIRELAB_LISTEN: ":8090"      # another port, if 8088 is taken
+
+    # Your targets, history and settings live in the "data" folder next to
+    # this file. Docker makes it on the first start.
+    volumes:
+      - ./data:/data
+
+    security_opt:
+      - no-new-privileges:true
