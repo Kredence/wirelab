@@ -32,11 +32,11 @@ docker compose up -d
 Then open `http://<that computer's address>:8088`, and turn on login under **Settings → Access**. Until you do, anyone on your network can open WireLab and change it.
 
 - **Your data** is in the `data` folder next to `docker-compose.yml`.
-- **To update:** `docker compose pull`, then `docker compose up -d`.
+- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.33` in `docker-compose.yml` to its number.
 - **It keeps restarting?** Another program is probably using port 8088. In `docker-compose.yml`, remove the `#` in front of `WIRELAB_LISTEN`, run `docker compose up -d` again, and use port 8090.
 - **Moving from Windows?** Download a backup there (**Settings → Backup**), then restore it on the new one. Your targets and history come along.
 
-The image is [`ghcr.io/kredence/wirelab`](https://github.com/Kredence/wirelab/pkgs/container/wirelab).
+The image is [`ghcr.io/kredence/wirelab`](https://github.com/users/Kredence/packages/container/package/wirelab).
 
 ## How to use it
 
