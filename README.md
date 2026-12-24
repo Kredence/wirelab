@@ -32,7 +32,7 @@ docker compose up -d
 Then open `http://<that computer's address>:8088`, and turn on login under **Settings → Access**. Until you do, anyone on your network can open WireLab and change it.
 
 - **Your data** is in the `data` folder next to `docker-compose.yml`.
-- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.33` in `docker-compose.yml` to its number.
+- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.35` in `docker-compose.yml` to its number.
 - **It keeps restarting?** Another program is probably using port 8088. In `docker-compose.yml`, remove the `#` in front of `WIRELAB_LISTEN`, run `docker compose up -d` again, and use port 8090.
 - **Moving from Windows?** Download a backup there (**Settings → Backup**), then restore it on the new one. Your targets and history come along.
 
@@ -41,6 +41,13 @@ The image is [`ghcr.io/kredence/wirelab`](https://github.com/users/Kredence/pack
 ## How to use it
 
 The [WireLab guide](https://sketchylab.com/docs/wirelab/) covers setup, reading the graphs, alerts, and building a report for your provider.
+
+## Speed tests
+
+The **Speed** page measures download, upload, ping and packet loss, against Cloudflare's nearest server or a [LibreSpeed](https://github.com/librespeed/speedtest) server of your own. Run a test by hand or on a schedule, then compare tests, weeks or months.
+
+- Nothing runs until you press **Run a test** or set a schedule.
+- A test fills your line for a few seconds and uses roughly 100 MB on a 100 Mbps line, 700 MB on a gigabit one. You can set a limit under **Schedule and settings**.
 
 ## Found a bug, or want a feature?
 

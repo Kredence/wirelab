@@ -10,7 +10,7 @@
 
 services:
   wirelab:
-    image: ghcr.io/kredence/wirelab:0.33
+    image: ghcr.io/kredence/wirelab:0.35
     container_name: wirelab
     restart: unless-stopped
 
