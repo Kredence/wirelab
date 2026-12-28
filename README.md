@@ -32,7 +32,7 @@ docker compose up -d
 Then open `http://<that computer's address>:8088`, and turn on login under **Settings → Access**. Until you do, anyone on your network can open WireLab and change it.
 
 - **Your data** is in the `data` folder next to `docker-compose.yml`.
-- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.35` in `docker-compose.yml` to its number.
+- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.37` in `docker-compose.yml` to its number.
 - **It keeps restarting?** Another program is probably using port 8088. In `docker-compose.yml`, remove the `#` in front of `WIRELAB_LISTEN`, run `docker compose up -d` again, and use port 8090.
 - **Moving from Windows?** Download a backup there (**Settings → Backup**), then restore it on the new one. Your targets and history come along.
 
@@ -48,6 +48,12 @@ The **Speed** page measures download, upload, ping and packet loss, against Clou
 
 - Nothing runs until you press **Run a test** or set a schedule.
 - A test fills your line for a few seconds and uses roughly 100 MB on a 100 Mbps line, 700 MB on a gigabit one. You can set a limit under **Schedule and settings**.
+- WireLab can alert you when your speed is far below usual, or below what you pay for.
+
+## Updates and backups
+
+- **New versions:** WireLab asks GitHub every 4 hours whether there's a newer one and tells you at the top of the page. On Windows, **Update now** downloads it, checks it and restarts into it. In Docker, it shows the commands to run. You can turn the regular check off in **Settings → About**.
+- **Backups:** it saves a compressed copy every night and keeps the last 7, in a folder you choose (**Settings → Backup**).
 
 ## Found a bug, or want a feature?
 

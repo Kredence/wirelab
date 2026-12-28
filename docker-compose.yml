@@ -10,7 +10,7 @@
 
 services:
   wirelab:
-    image: ghcr.io/kredence/wirelab:0.35
+    image: ghcr.io/kredence/wirelab:0.37
     container_name: wirelab
     restart: unless-stopped
 
@@ -27,6 +27,7 @@ services:
     # this file. Docker makes it on the first start.
     volumes:
       - ./data:/data
+      # - /mnt/usb/wirelab:/backups   # a USB drive for nightly backups; then pick /backups in Settings → Backup
 
     security_opt:
       - no-new-privileges:true
