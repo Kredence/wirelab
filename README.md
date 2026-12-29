@@ -32,7 +32,7 @@ docker compose up -d
 Then open `http://<that computer's address>:8088`, and turn on login under **Settings → Access**. Until you do, anyone on your network can open WireLab and change it.
 
 - **Your data** is in the `data` folder next to `docker-compose.yml`.
-- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.37` in `docker-compose.yml` to its number.
+- **To update:** `docker compose pull`, then `docker compose up -d`. That brings fixes for the version you have. To move to a newer one, first change the `0.39` in `docker-compose.yml` to its number.
 - **It keeps restarting?** Another program is probably using port 8088. In `docker-compose.yml`, remove the `#` in front of `WIRELAB_LISTEN`, run `docker compose up -d` again, and use port 8090.
 - **Moving from Windows?** Download a backup there (**Settings → Backup**), then restore it on the new one. Your targets and history come along.
 
@@ -49,6 +49,18 @@ The **Speed** page measures download, upload, ping and packet loss, against Clou
 - Nothing runs until you press **Run a test** or set a schedule.
 - A test fills your line for a few seconds and uses roughly 100 MB on a 100 Mbps line, 700 MB on a gigabit one. You can set a limit under **Schedule and settings**.
 - WireLab can alert you when your speed is far below usual, or below what you pay for.
+- The report for your provider puts what you pay for next to what you get, with dates and times.
+
+## Several locations on one dashboard
+
+Run WireLab at every place you look after, and let them report to one of them. Its dashboard shows how each place is doing, and compares targets that several places watch, so you can tell whether trouble is at one place or everywhere.
+
+1. On the main WireLab, add a location under **Settings → Locations**. You get a code.
+2. On the other one, go to **Settings → Locations → Report to another WireLab** and paste the code.
+
+- The other WireLabs call the main one, so only the main one has to be reachable. Between two networks, use a VPN or an address with https.
+- Each one keeps watching when the connection between them is down, and sends what was missed afterwards.
+- Both need version 0.39 or newer.
 
 ## Updates and backups
 
